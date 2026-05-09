@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block main_class %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="sg-hero d-flex align-items-center justify-content-center text-center" style="min-height: 92vh; padding: 2rem;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="mb-4">
+                    <span class="badge rounded-pill bg-primary bg-opacity-25 text-primary px-3 py-2 mb-3">
+                        <i class="bi bi-shield-check"></i> Trusted Safety Platform
+                    </span>
+                </div>
+                <h1 class="display-4 fw-bold mb-3" style="letter-spacing: -1px;">
+                    Your Safety,<br>
+                    <span style="background: linear-gradient(135deg, var(--sg-primary), #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">One Tap Away</span>
+                </h1>
+                <p class="lead text-muted mb-4 mx-auto" style="max-width: 500px; line-height: 1.8; font-size: 1.05rem;">
+                    Instant SOS alerts, real-time risk scoring, and emergency contact notification — designed to protect women in critical moments.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('views.register') }}" class="btn btn-lg sg-btn-glow px-4 py-2">
+                        <i class="bi bi-person-plus"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('views.login') }}" class="btn btn-lg btn-outline-light px-4 py-2">
+                        <i class="bi bi-box-arrow-in-right"></i> Sign In
+                    </a>
+                </div>
+
+                <!-- Feature highlights -->
+                <div class="row g-3 mt-5 pt-3">
+                    <div class="col-md-4">
+                        <div class="sg-stat-card">
+                            <i class="bi bi-lightning-charge-fill fs-3" style="color: var(--sg-danger);"></i>
+                            <p class="mb-0 mt-2 fw-semibold">Instant SOS</p>
+                            <p class="small text-muted mb-0">One-tap emergency alert</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="sg-stat-card">
+                            <i class="bi bi-graph-up-arrow fs-3" style="color: var(--sg-warning);"></i>
+                            <p class="mb-0 mt-2 fw-semibold">AI Risk Scoring</p>
+                            <p class="small text-muted mb-0">5-factor threat analysis</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="sg-stat-card">
+                            <i class="bi bi-people-fill fs-3" style="color: var(--sg-primary);"></i>
+                            <p class="mb-0 mt-2 fw-semibold">Auto-Notify</p>
+                            <p class="small text-muted mb-0">Emergency contacts alerted</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block extra_css %}
+<!-- Leaflet CSS for OpenStreetMap -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<!-- ── Stats Row ──────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="sg-stat-card">
+            <div class="sg-stat-value" style="color: var(--sg-danger);" id="stat-triggered">--</div>
+            <div class="sg-stat-label">Triggered</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="sg-stat-card">
+            <div class="sg-stat-value" style="color: var(--sg-warning);" id="stat-acknowledged">--</div>
+            <div class="sg-stat-label">Acknowledged</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="sg-stat-card">
+            <div class="sg-stat-value" style="color: var(--sg-info);" id="stat-responding">--</div>
+            <div class="sg-stat-label">Responding</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="sg-stat-card">
+            <div class="sg-stat-value" style="color: var(--sg-success);" id="stat-resolved">--</div>
+            <div class="sg-stat-label">Resolved Today</div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Map ─────────────────────────────────────────────── -->
+<div class="sg-card mb-4">
+    <div class="sg-card-header d-flex align-items-center justify-content-between">
+        <span><i class="bi bi-map"></i> Live Alert Map</span>
+        <div class="sg-refresh-indicator">
+            <span class="sg-refresh-dot"></span>
+            <span id="refresh-timer">Auto-refresh in 30s</span>
+        </div>
+    </div>
+    <div class="sg-card-body p-0">
+        <div id="alert-map" class="sg-map-container"></div>
+    </div>
+</div>
+
+<!-- ── Filter Bar ─────────────────────────────────────── -->
+<div class="sg-filter-bar d-flex flex-wrap gap-3 align-items-center">
+    <div class="d-flex align-items-center gap-2">
+        <label class="form-label mb-0 small fw-semibold text-muted">Status:</label>
+        <select class="form-select form-select-sm" id="filter-status" style="width: 160px;">
+            <option value="">All Statuses</option>
+            <option value="triggered" selected>Triggered</option>
+            <option value="acknowledged">Acknowledged</option>
+            <option value="responding">Responding</option>
+            <option value="resolved">Resolved</option>
+            <option value="false_alarm">False Alarm</option>
+        </select>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <label class="form-label mb-0 small fw-semibold text-muted">Severity:</label>
+        <select class="form-select form-select-sm" id="filter-severity" style="width: 140px;">
+            <option value="">All Levels</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+    </div>
+    <div class="ms-auto d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-primary" onclick="loadAlerts()">
+            <i class="bi bi-funnel"></i> Apply
+        </button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="resetFilters()">
+            <i class="bi bi-x-circle"></i> Reset
+        </button>
+    </div>
+</div>
+
+<!-- ── Alerts Table ────────────────────────────────────── -->
+<div class="sg-table-wrapper">
+    <div id="table-loading" class="text-center py-5">
+        <div class="sg-loading-spinner" style="width: 2rem; height: 2rem;"></div>
+        <p class="text-muted mt-2 small">Loading alerts...</p>
+    </div>
+    <div id="table-empty" class="text-center py-5 d-none">
+        <i class="bi bi-inbox fs-1 text-muted"></i>
+        <p class="text-muted mt-2">No alerts matching your filters.</p>
+    </div>
+    <div class="table-responsive">
+        <table class="table sg-table d-none" id="alerts-table">
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Severity</th>
+                    <th>Risk Score</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="alerts-tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ── Alert Detail Modal ─────────────────────────────── -->
+<div class="modal fade" id="alertDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="background: var(--sg-bg-card); border: 1px solid var(--sg-border); border-radius: var(--sg-radius);">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-octagon"></i> Alert Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer border-0" id="modal-footer-actions">
+                <!-- Action buttons populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Leaflet JS for OpenStreetMap -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<div class="sg-auth-wrapper">
+    <div class="sg-auth-card">
+        <div class="text-center mb-4">
+            <i class="bi bi-shield-lock-fill fs-1" style="color: var(--sg-primary);"></i>
+            <h2 class="sg-auth-title mt-2">Welcome Back</h2>
+            <p class="text-muted small">Sign in to access your safety dashboard</p>
+        </div>
+
+        <div id="login-error" class="alert alert-danger d-none" role="alert">
+            <i class="bi bi-exclamation-triangle"></i> <span id="login-error-text"></span>
+        </div>
+
+        <form id="login-form" novalidate>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text" style="background: rgba(255,255,255,0.04); border: 1px solid var(--sg-border); color: var(--sg-text-muted);">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required autofocus>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text" style="background: rgba(255,255,255,0.04); border: 1px solid var(--sg-border); color: var(--sg-text-muted);">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+                </div>
+            </div>
+
+            <button type="submit" id="login-btn" class="btn sg-btn-glow w-100 py-2 fw-semibold">
+                <span id="login-btn-text">Sign In</span>
+                <span id="login-btn-spinner" class="sg-loading-spinner d-none"></span>
+            </button>
+        </form>
+
+        <hr class="sg-divider my-4">
+
+        <p class="text-center text-muted small mb-0">
+            Don't have an account?
+            <a href="{{ url_for('views.register') }}" class="text-decoration-none" style="color: var(--sg-primary);">Create one</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

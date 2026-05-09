@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}SOS Dashboard{% endblock %}
+
+{# Override the entire body — no navbar, no footer on mobile emergency screen #}
+{% block body_content %}
+
+{# ── Connection Status Bar ─────────────────────────────── #}
+<div class="sg-status-bar" id="status-bar">
+    <div class="sg-status-left">
+        <span class="sg-status-dot" id="conn-dot"></span>
+        <span id="conn-text">Online</span>
+    </div>
+    <div class="sg-status-right">
+        <button class="sg-tab-btn active" id="tab-sos" onclick="showTab('sos')">
+            <i class="bi bi-exclamation-octagon-fill"></i> SOS
+        </button>
+        <button class="sg-tab-btn" id="tab-history" onclick="showTab('history')">
+            <i class="bi bi-clock-history"></i> History
+        </button>
+        <a href="{{ url_for('views.logout') }}" class="sg-tab-btn sg-tab-logout" title="Logout">
+            <i class="bi bi-box-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+{# ── SOS Panel (default view) ──────────────────────────── #}
+<div class="sg-sos-fullscreen" id="panel-sos">
+
+    {# Pulse rings container #}
+    <div class="sg-sos-rings-container">
+        <div class="sg-sos-ring"></div>
+        <div class="sg-sos-ring"></div>
+        <div class="sg-sos-ring"></div>
+
+        {# THE BUTTON — one tap, instant trigger #}
+        <button class="sg-sos-btn" id="sos-btn">SOS</button>
+    </div>
+
+    {# Status feedback area #}
+    <div class="sg-sos-feedback" id="sos-feedback">
+        <p class="sg-sos-hint" id="sos-hint">Tap to send emergency alert</p>
+    </div>
+
+    {# Cooldown indicator #}
+    <div class="sg-cooldown d-none" id="sos-cooldown">
+        <div class="sg-cooldown-ring" id="cooldown-ring"></div>
+        <span id="cooldown-text">5</span>
+    </div>
+
+    {# Location indicator #}
+    <div class="sg-location-bar" id="location-bar">
+        <i class="bi bi-geo-alt"></i>
+        <span id="location-text">Acquiring location...</span>
+    </div>
+</div>
+
+{# ── History Panel (hidden by default) ─────────────────── #}
+<div class="sg-history-panel d-none" id="panel-history">
+    <div class="sg-history-scroll">
+        <div id="history-loading" class="sg-history-empty">
+            <div class="sg-loading-spinner" style="width:2rem;height:2rem"></div>
+            <p>Loading alerts...</p>
+        </div>
+        <div id="history-empty" class="sg-history-empty d-none">
+            <i class="bi bi-shield-check" style="font-size:3rem;opacity:.3"></i>
+            <p>No alerts yet. You're safe!</p>
+        </div>
+        <div id="history-list" class="d-none"></div>
+    </div>
+</div>
+
+{# ── PWA Install Banner ───────────────────────────────── #}
+<div class="sg-install-banner d-none" id="install-banner">
+    <div class="sg-install-content">
+        <i class="bi bi-download"></i>
+        <span>Install SafeGuard for instant access</span>
+    </div>
+    <button class="sg-install-btn" id="install-btn" onclick="installPWA()">Install</button>
+    <button class="sg-install-close" onclick="dismissInstall()">×</button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sos.js') }}"></script>
+{% endblock %}
